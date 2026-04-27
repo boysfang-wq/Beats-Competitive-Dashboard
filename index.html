@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beats by Dre — Competitive Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════
+   BEATS BY DRE — BRAND TOKENS
+   Primary: #E01F3D  |  Black: #000  |  White: #fff
+═══════════════════════════════════════════════ */
+:root {
+  --red:        #E01F3D;
+  --red-hi:     #FF2D4A;
+  --red-lo:     rgba(224,31,61,.12);
+  --red-mid:    rgba(224,31,61,.32);
+  --red-glow:   rgba(224,31,61,.06);
+  --black:      #000000;
+  --s1:         #0C0C0C;
+  --s2:         #111111;
+  --s3:         #181818;
+  --s4:         #202020;
+  --w100:       #ffffff;
+  --w70:        rgba(255,255,255,.70);
+  --w45:        rgba(255,255,255,.45);
+  --w20:        rgba(255,255,255,.20);
+  --w10:        rgba(255,255,255,.10);
+  --w06:        rgba(255,255,255,.06);
+  --w03:        rgba(255,255,255,.03);
+  --green:      #22C97A;
+  --green-lo:   rgba(34,201,122,.12);
+  --amber:      #D4943A;
+  --amber-lo:   rgba(212,148,58,.12);
+  --blue:       rgba(88,160,220,.72);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--black);
+  color: var(--w100);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 55% at 10% 0%, rgba(224,31,61,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 35% at 90% 95%, rgba(224,31,61,.04) 0%, transparent 60%);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background: var(--s1); }
+::-webkit-scrollbar-thumb { background: var(--s4); border-radius:3px; }
+
+/* ── NAVIGATION ── */
+nav {
+  position:sticky; top:0; z-index:300;
+  display:flex; align-items:center; justify-content:space-between;
+  height:66px; padding:0 44px;
+  background:rgba(0,0,0,.93); backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--w06);
+}
+.nav-l { display:flex; align-items:center; gap:16px; }
+.beats-b {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--red); display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.beats-b svg { width:20px; height:20px; }
+.nav-name { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:.12em; line-height:1; }
+.nav-tagline { font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--w45); margin-top:1px; }
+.rule { width:1px; height:26px; background:var(--w10); }
+.pills { display:flex; gap:7px; }
+.pill {
+  font-size:9.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:rgba(255,255,255,.30); background:var(--w03);
+  border:1px solid var(--w06); padding:4px 11px; border-radius:100px;
+}
+.pill.red { color:var(--red); background:var(--red-lo); border-color:var(--red-mid); }
+
+/* ── SECTION TAB BAR ── */
+.tabbar-wrap {
+  position:sticky; top:66px; z-index:290;
+  background:rgba(0,0,0,.9); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--w06);
+}
+.tabbar {
+  max-width:1380px; margin:0 auto;
+  display:flex; gap:2px; padding:8px 44px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.tabbar::-webkit-scrollbar { display:none; }
+.tab {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--w45); background:transparent;
+  border:1px solid transparent; padding:5px 13px; border-radius:100px;
+  cursor:pointer; white-space:nowrap; transition:all .18s;
+  font-family:'Inter',sans-serif; font-weight:400;
+}
+.tab svg { width:11px; height:11px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.tab:hover { color:var(--w70); border-color:var(--w10); }
+.tab.on { color:var(--red); border-color:var(--red-mid); background:var(--red-lo); }
+
+/* ── PAGE WRAPPER ── */
+.page { position:relative; z-index:1; max-width:1380px; margin:0 auto; padding:56px 44px 100px; }
+
+/* ── SECTION BLOCKS ── */
+.block { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; margin-bottom:80px; }
+.block.in { opacity:1; transform:translateY(0); }
+
+/* ── SECTION HEADING ROW ── */
+.s-hd { display:flex; align-items:flex-start; gap:18px; margin-bottom:32px; }
+.s-icon {
+  width:50px; height:50px; flex-shrink:0;
+  background:var(--red-lo); border:1px solid var(--red-mid);
+  border-radius:13px; display:flex; align-items:center; justify-content:center;
+}
+.s-icon svg { width:24px; height:24px; stroke:var(--red); fill:none; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.s-label { font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--red); font-weight:500; margin-bottom:4px; }
+.s-title { font-family:'Bebas Neue',sans-serif; font-size:36px; letter-spacing:.04em; line-height:1; margin-bottom:6px; }
+.s-desc { font-size:13px; color:var(--w45); line-height:1.65; max-width:560px; }
+
+/* ── DIVIDER ── */
+.divider { height:1px; margin:0 0 60px; background:linear-gradient(90deg,transparent,var(--red-mid) 28%,var(--red-mid) 72%,transparent); opacity:.35; }
+
+/* ═══════════════════════════════
+   SECTION 0 — RECOMMENDATION
+═══════════════════════════════ */
+.rec-card {
+  position:relative; overflow:hidden;
+  background:var(--s1); border:1px solid var(--w06);
+  border-top:3px solid var(--red); border-radius:18px;
+  padding:50px 54px;
+}
+.rec-card::after {
+  content:'b';
+  position:absolute; bottom:-80px; right:30px;
+  font-family:'Bebas Neue',sans-serif; font-size:340px; line-height:1;
+  color:rgba(224,31,61,.04); pointer-events:none; user-select:none;
+}
+.rec-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+.rec-line { width:28px; height:2px; background:var(--red); border-radius:2px; }
+.rec-eye-txt { font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--red); }
+.rec-headline {
+  font-family:'Bebas Neue',sans-serif; font-size:54px;
+  letter-spacing:.03em; line-height:1.02; max-width:720px; margin-bottom:22px;
+}
+.rec-headline em { font-style:normal; color:var(--red); }
+.rec-body { font-size:14.5px; line-height:1.78; color:var(--w45); max-width:680px; margin-bottom:42px; }
+
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.pillar {
+  background:var(--s3); border:1px solid var(--w06);
+  border-radius:13px; padding:24px 22px;
+  transition:border-color .2s, background .2s;
+}
+.pillar:hover { border-color:var(--red-mid); background:var(--red-glow); }
+.pi { width:34px; height:34px; background:var(--red-lo); border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:13px; }
+.pi svg { width:17px; height:17px; stroke:var(--red); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.p-num { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--red); margin-bottom:7px; }
+.p-title { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:.05em; line-height:1.1; margin-bottom:7px; }
+.p-body { font-size:12.5px; color:var(--w45); line-height:1.65; }
+
+/* ═══════════════════════════════
+   SECTION 1 — OVERVIEW
+═══════════════════════════════ */
+.kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-bottom:32px; }
+.kpi {
+  background:var(--s1); border:1px solid var(--w06);
+  border-radius:14px; padding:26px 20px;
+  display:flex; flex-direction:column; gap:3px;
+  transition:border-color .18s, transform .18s;
+}
+.kpi:hover { border-color:var(--w20); transform:translateY(-2px); }
+.kpi-icon { width:28px; height:28px; margin-bottom:12px; }
+.kpi-icon svg { width:22px; height:22px; stroke:var(--red); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.kpi-val { font-family:'Bebas Neue',sans-serif; font-size:42px; letter-spacing:.02em; line-height:1; }
+.kpi-val.r { color:var(--red); } .kpi-val.g { color:var(--green); } .kpi-val.a { color:var(--amber); }
+.kpi-lbl { font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--w45); }
+
+.mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.mini-card { background:var(--s1); border:1px solid var(--w06); border-radius:14px; padding:22px; }
+.mini-hd { display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+.mini-hd svg { width:14px; height:14px; stroke:var(--w45); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.mini-lbl { font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--w45); }
+.mini-wrap { position:relative; height:165px; }
+
+/* ═══════════════════════════════
+   HIGHLIGHT ROW
+═══════════════════════════════ */
+.hl-row { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-bottom:32px; }
+.hl {
+  background:var(--s1); border:1px solid var(--w06);
+  border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:5px;
+}
+.hl.g { border-top:2px solid var(--green); }
+.hl.a { border-top:2px solid var(--amber); }
+.hl.r { border-top:2px solid var(--red); }
+.hl-type-row { display:flex; align-items:center; gap:7px; margin-bottom:3px; }
+.hl-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.g .hl-dot { background:var(--green); } .a .hl-dot { background:var(--amber); } .r .hl-dot { background:var(--red); }
+.hl-type { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--w45); }
+.hl-title { font-size:13.5px; font-weight:600; }
+.hl-body { font-size:12px; color:var(--w45); line-height:1.6; }
+
+/* ═══════════════════════════════
+   CHART CARD
+═══════════════════════════════ */
+.chart-card { background:var(--s1); border:1px solid var(--w06); border-radius:18px; overflow:hidden; }
+.cc-hd { display:flex; align-items:center; gap:13px; padding:24px 28px 0; }
+.cc-ico {
+  width:38px; height:38px; flex-shrink:0;
+  background:var(--red-lo); border:1px solid var(--red-mid);
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+}
+.cc-ico svg { width:19px; height:19px; stroke:var(--red); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.cc-label { font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--w45); margin-bottom:2px; }
+.cc-title { font-family:'Bebas Neue',sans-serif; font-size:21px; letter-spacing:.05em; line-height:1; }
+.cc-legend { display:flex; flex-wrap:wrap; gap:12px; padding:12px 28px 0; }
+.cc-legend-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--w45); }
+.cc-swatch { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
+.cc-caption { font-size:12px; color:var(--w45); line-height:1.6; padding:10px 28px 16px; border-bottom:1px solid var(--w06); }
+
+/* chart body — TALLER for readability */
+.cc-body-lg  { padding:24px 28px; position:relative; height:460px; }
+.cc-body-md  { padding:24px 28px; position:relative; height:380px; }
+.cc-body-sm  { padding:24px 28px; position:relative; height:300px; }
+
+.cc-syn { padding:20px 28px; background:rgba(255,255,255,.015); border-top:1px solid var(--w06); }
+.cc-syn-lbl { font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:var(--red); margin-bottom:8px; }
+.cc-syn-txt { font-size:13px; line-height:1.75; color:var(--w45); }
+.cc-syn-txt strong { color:#fff; font-weight:600; }
+
+/* ═══════════════════════════════
+   DATA TABLE
+═══════════════════════════════ */
+.tbl-wrap { margin-top:20px; background:var(--s1); border:1px solid var(--w06); border-radius:18px; overflow:hidden; }
+.tbl-hd { display:flex; align-items:center; gap:12px; padding:18px 22px; border-bottom:1px solid var(--w06); }
+.tbl-ico { width:32px; height:32px; background:var(--w03); border:1px solid var(--w06); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tbl-ico svg { width:15px; height:15px; stroke:var(--w45); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.tbl-label { font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--w45); }
+.tbl-title { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:.05em; line-height:1; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th { text-align:left; padding:10px 18px; font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--w45); border-bottom:1px solid var(--w06); font-weight:500; }
+td { padding:12px 18px; border-bottom:1px solid rgba(255,255,255,.028); color:var(--w70); }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:var(--w03); }
+tr.br td { color:#fff; background:var(--red-glow); }
+tr.br td:first-child { border-left:2px solid var(--red); }
+
+.bar-row { display:flex; align-items:center; gap:9px; }
+.bt { flex:1; height:4px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+.bf { height:100%; border-radius:10px; background:var(--w45); transition:width 1.1s cubic-bezier(.22,1,.36,1); }
+.bf.r { background:var(--red); } .bf.g { background:var(--green); }
+.bv { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--w45); min-width:30px; text-align:right; }
+
+.badge { display:inline-flex; align-items:center; font-size:9.5px; font-weight:500; padding:2px 8px; border-radius:100px; letter-spacing:.04em; }
+.badge.r { background:var(--red-lo); color:var(--red); border:1px solid var(--red-mid); }
+.badge.g { background:var(--green-lo); color:var(--green); border:1px solid rgba(34,201,122,.28); }
+.badge.a { background:var(--amber-lo); color:var(--amber); border:1px solid rgba(212,148,58,.28); }
+
+/* ── FOOTER ── */
+.footer { border-top:1px solid var(--w06); padding:32px 0; display:flex; justify-content:space-between; align-items:center; color:var(--w45); font-size:11px; }
+.footer-l { display:flex; align-items:center; gap:9px; }
+.footer-dot { width:5px; height:5px; border-radius:50%; background:var(--red); }
+
+/* ── BACK TO TOP ── */
+.btt {
+  position:fixed; bottom:28px; right:36px; z-index:400;
+  width:42px; height:42px; border-radius:50%; background:var(--red);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; border:none; opacity:.85; transition:opacity .2s, transform .2s;
+}
+.btt:hover { opacity:1; transform:scale(1.08); }
+.btt svg { width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; }
+
+/* ── STAGGER ANIMS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.a1{animation:fadeUp .5s ease .05s both} .a2{animation:fadeUp .5s ease .12s both}
+.a3{animation:fadeUp .5s ease .19s both} .a4{animation:fadeUp .5s ease .26s both}
+
+/* ── CUSTOM TOOLTIP OVERRIDE (Chart.js) ── */
+.chartjs-tooltip-custom {
+  position:absolute; pointer-events:none;
+  background:#1a1a1a; border:1px solid rgba(255,255,255,.12);
+  border-radius:10px; padding:12px 15px; min-width:160px;
+  box-shadow:0 8px 32px rgba(0,0,0,.7);
+  font-family:'Inter',sans-serif; font-size:12px;
+  transition:opacity .15s;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <div class="nav-l">
+    <div class="beats-b">
+      <!-- Beats "b" headphone icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
+        <path d="M3 18v-6a9 9 0 0118 0v6"/>
+        <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3z"/>
+        <path d="M3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-name">Beats by Dre</div>
+      <div class="nav-tagline">Competitive Intelligence Dashboard</div>
+    </div>
+    <div class="rule"></div>
+    <div class="pills">
+      <span class="pill">957 Reviews</span>
+      <span class="pill">10 Products</span>
+      <span class="pill">2021 – 2025</span>
+    </div>
+  </div>
+  <span class="pill red">● Confidential</span>
+</nav>
+
+<!-- ═══════ TAB BAR ═══════ -->
+<div class="tabbar-wrap">
+  <div class="tabbar" id="tabbar">
+    <button class="tab on" onclick="goTo('s0')">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Recommendation
+    </button>
+    <button class="tab" onclick="goTo('s1')">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Overview
+    </button>
+    <button class="tab" onclick="goTo('s2')">
+      <svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+      Ratings
+    </button>
+    <button class="tab" onclick="goTo('s3')">
+      <svg viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Sentiment
+    </button>
+    <button class="tab" onclick="goTo('s4')">
+      <svg viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+      Feature Themes
+    </button>
+    <button class="tab" onclick="goTo('s5')">
+      <svg viewBox="0 0 24 24"><path d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+      Engagement
+    </button>
+    <button class="tab" onclick="goTo('s6')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Distribution
+    </button>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════
+     S0 · FINAL RECOMMENDATION
+══════════════════════════════════════════ -->
+<div class="block in" id="s0">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 01 — Strategic Output</div>
+      <div class="s-title">Final Recommendation</div>
+      <div class="s-desc">Three strategic imperatives derived from 957 verified Amazon reviews across 10 competing audio products.</div>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-eyebrow"><div class="rec-line"></div><div class="rec-eye-txt">Strategic Briefing · Confidential</div></div>
+    <div class="rec-headline">Beats has a <em>loyal core</em>,<br>but is losing ground to<br>budget &amp; mid-tier rivals.</div>
+    <div class="rec-body">The Beats Studio Buds earn a solid 4.39★ average across 100 verified reviews, ranking 6th out of 10 products analyzed. While sentiment is notably positive and review engagement is best-in-class, Beats faces intensifying pressure from JLab, Skullcandy, and Anker Soundcore — all delivering comparable or superior satisfaction at lower price points. Consumers increasingly cite value-for-money as a deciding factor, directly threatening Beats' premium positioning without bolder product differentiation.</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pi"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="p-num">01 — Defend</div>
+        <div class="p-title">Double Down on Brand Experience</div>
+        <div class="p-body">Beats' highest-engagement reviews center on lifestyle and identity, not specs. Amplify this emotional narrative to protect share-of-wallet against spec-for-spec comparisons.</div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><svg viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg></div>
+        <div class="p-num">02 — Improve</div>
+        <div class="p-title">Address ANC &amp; Connectivity Gaps</div>
+        <div class="p-body">45% of Beats reviews mention noise cancellation — the highest of any feature. Negative reviews cluster around inconsistent ANC and connection drops; Jabra and Sony outperform here.</div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><svg viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+        <div class="p-num">03 — Compete</div>
+        <div class="p-title">Introduce a Value Tier</div>
+        <div class="p-body">JLab Go Pop and Skullcandy command 4.43–4.58★ while targeting price-sensitive buyers. A strategic entry-level Beats line defends against bottom-up disruption without cannibalizing premium SKUs.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S1 · SURVEY OVERVIEW
+══════════════════════════════════════════ -->
+<div class="block" id="s1">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 02 — Methodology</div>
+      <div class="s-title">Survey Overview</div>
+      <div class="s-desc">Amazon U.S. verified purchaser reviews spanning 2021–2025, concentrated in mid-2024 around product launch cycles.</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi a1">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+      <div class="kpi-val r">957</div>
+      <div class="kpi-lbl">Total Reviews</div>
+    </div>
+    <div class="kpi a2">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+      <div class="kpi-val">100%</div>
+      <div class="kpi-lbl">Verified Purchases</div>
+    </div>
+    <div class="kpi a3">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></div>
+      <div class="kpi-val a">10</div>
+      <div class="kpi-lbl">Products Compared</div>
+    </div>
+    <div class="kpi a4">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+      <div class="kpi-val g">4.28</div>
+      <div class="kpi-lbl">Avg. Rating — All</div>
+    </div>
+  </div>
+
+  <div class="mini-grid">
+    <div class="mini-card">
+      <div class="mini-hd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span class="mini-lbl">Reviews by Product</span></div>
+      <div class="mini-wrap"><canvas id="cProduct"></canvas></div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-hd"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="mini-lbl">Reviews by Year</span></div>
+      <div class="mini-wrap"><canvas id="cYear"></canvas></div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-hd"><svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg><span class="mini-lbl">Rating Distribution</span></div>
+      <div class="mini-wrap"><canvas id="cOverall"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S2 · RATINGS
+══════════════════════════════════════════ -->
+<div class="block" id="s2">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 03 — Benchmark</div>
+      <div class="s-title">Average Star Rating by Product</div>
+      <div class="s-desc">Overall customer satisfaction ranking across the full competitive set. Hover any bar for detailed breakdown.</div>
+    </div>
+  </div>
+
+  <div class="hl-row">
+    <div class="hl g"><div class="hl-type-row"><div class="hl-dot"></div><div class="hl-type">Market Leader</div></div><div class="hl-title">Anker Soundcore — 4.67 ★</div><div class="hl-body">Highest-rated product in the dataset, delivering premium satisfaction at budget pricing — the most dangerous competitive threat.</div></div>
+    <div class="hl a"><div class="hl-type-row"><div class="hl-dot"></div><div class="hl-type">Beats Position</div></div><div class="hl-title">Beats Studio Buds — 4.39 ★</div><div class="hl-body">Ranked 6th of 10. Competitive, but flanked by lower-priced alternatives achieving equal or better scores.</div></div>
+    <div class="hl r"><div class="hl-type-row"><div class="hl-dot"></div><div class="hl-type">Opportunity</div></div><div class="hl-title">HTC &amp; Jabra — 3.18–3.50 ★</div><div class="hl-body">Significant satisfaction gaps signal consumer trust erosion — a switching opportunity for Beats to capture displaced users.</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      <div><div class="cc-label">Competitive Benchmark</div><div class="cc-title">Average Star Rating — All 10 Products</div></div>
+    </div>
+    <div class="cc-legend">
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:var(--red)"></div>Beats Studio Buds</div>
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:rgba(255,255,255,.22)"></div>Competitors</div>
+    </div>
+    <div class="cc-caption">100 verified reviews per product (57 for Anker Soundcore). Sorted descending. Hover any bar for rating + distribution details.</div>
+    <div class="cc-body-lg"><canvas id="cRatings"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt">Beats Studio Buds (4.39★) occupies a competitive middle tier — above HTC (3.18★) and Jabra Elite 4 (3.50★), but below the leading trio of <strong>Anker Soundcore (4.67★)</strong>, JLab Go Pop (4.58★), and JBL Tune (4.56★). Critically, all three top performers are budget-to-mid-range brands, indicating <strong>consumers achieve high satisfaction at lower price points</strong>. Beats must outperform on dimensions budget brands cannot match: ANC quality, Apple ecosystem integration, and design prestige.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S3 · SENTIMENT
+══════════════════════════════════════════ -->
+<div class="block" id="s3">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 04 — Consumer Voice</div>
+      <div class="s-title">Sentiment Analysis</div>
+      <div class="s-desc">Positive vs. negative language ratio extracted from full review text. Hover bars for exact counts and ratio.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div><div class="cc-label">Textual Sentiment</div><div class="cc-title">Positive vs. Negative Review Sentiment</div></div>
+    </div>
+    <div class="cc-legend">
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:var(--green)"></div>Positive (%)</div>
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:var(--red)"></div>Negative (%)</div>
+    </div>
+    <div class="cc-caption">"Positive" = reviews containing: great, excellent, love, amazing, recommend. "Negative" = poor, terrible, issue, broke, disappointing, return. Hover for exact counts and pos:neg ratio.</div>
+    <div class="cc-body-lg"><canvas id="cSentiment"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt">Beats achieves <strong>80% positive sentiment</strong> — strong, though JLab leads at 88% and Sony Sport follows at 84%. Beats' 23% negative rate is moderate — better than Sony WF-C500 (56%) and 1More ComfoBuds (49%), but trails JLab (15%) and JBL Tune (13%). When Beats customers are unhappy, <strong>they are vocal</strong>. Resolving ANC inconsistency and connectivity via firmware could materially shift this ratio.</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <div class="tbl-hd">
+      <div class="tbl-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div><div class="tbl-label">Ranked Detail</div><div class="tbl-title">Positive-to-Negative Ratio by Product</div></div>
+    </div>
+    <table><thead><tr><th>Product</th><th>Positive Sentiment</th><th>Pos : Neg Ratio</th><th>Rank</th></tr></thead>
+    <tbody id="tSent"></tbody></table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S4 · FEATURE THEMES
+══════════════════════════════════════════ -->
+<div class="block" id="s4">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 05 — Consumer Discourse</div>
+      <div class="s-title">Feature Theme Frequency</div>
+      <div class="s-desc">Which product attributes drive consumer discussion. Hover bars for mention count and competitive context.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg></div>
+      <div><div class="cc-label">Beats Studio Buds — 100 Reviews</div><div class="cc-title">Feature Categories Mentioned in Reviews</div></div>
+    </div>
+    <div class="cc-caption">% of 100 Beats reviews mentioning each category at least once. Hover for exact count and comparison to category average across all 10 products.</div>
+    <div class="cc-body-md"><canvas id="cThemes"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt"><strong>Sound Quality (74%)</strong> dominates Beats review discourse — audio performance is the primary purchase driver. <strong>Comfort &amp; Fit (50%)</strong> and <strong>Noise Cancellation (45%)</strong> follow, pointing to the tactile and functional attributes most critically evaluated. Connectivity (34%) and Value for Money (31%) signal unresolved pain points: customers notice connection issues and question premium pricing relative to alternatives.</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-top:18px">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      <div><div class="cc-label">Cross-Product Comparison</div><div class="cc-title">Theme Frequency: Beats vs. Top Competitors</div></div>
+    </div>
+    <div class="cc-legend">
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:var(--red)"></div>Beats Studio Buds</div>
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:var(--blue)"></div>JLab Go Pop</div>
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:rgba(255,255,255,.22)"></div>Anker Soundcore</div>
+      <div class="cc-legend-item"><div class="cc-swatch" style="background:rgba(34,201,122,.65)"></div>Sony Sport</div>
+    </div>
+    <div class="cc-caption">Comparing theme mention rates across the top 3 rated products plus Beats. Hover for exact figures.</div>
+    <div class="cc-body-md"><canvas id="cCompare"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt">Beats leads all competitors in noise cancellation mentions (45%), validating ANC as a core brand association. However, <strong>JLab dominates Battery Life (57%) and Connectivity (45%)</strong> — these features exceed expectations at price. Anker Soundcore reviews reflect balanced, consistent satisfaction across all themes with no notable outliers.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S5 · ENGAGEMENT
+══════════════════════════════════════════ -->
+<div class="block" id="s5">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 06 — Community Trust</div>
+      <div class="s-title">Review Engagement &amp; Helpfulness</div>
+      <div class="s-desc">Average helpful votes per review — a proxy for how influential each product's review ecosystem is in driving purchase decisions.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg></div>
+      <div><div class="cc-label">Community Trust Signal</div><div class="cc-title">Average Helpful Votes per Review</div></div>
+    </div>
+    <div class="cc-caption">Higher averages signal more influential, trusted review ecosystems. Hover for total helpful votes and multiplier vs. category average.</div>
+    <div class="cc-body-lg"><canvas id="cHelpful"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt">Beats Studio Buds dramatically outperforms all competitors at <strong>47.9 helpful votes/review</strong> — nearly 5× Anker Soundcore (17.0) and 8× Sony Sport (6.0). This is a significant, underappreciated brand asset: Beats reviews carry disproportionate influence across the entire category. Marketing should <strong>actively curate and amplify top-performing reviews</strong>. Critically, negative Beats reviews also achieve outsized reach — making proactive reputation management a strategic priority.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     S6 · DISTRIBUTION
+══════════════════════════════════════════ -->
+<div class="block" id="s6">
+  <div class="s-hd">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+    </div>
+    <div>
+      <div class="s-label">Section 07 — Quality Signal</div>
+      <div class="s-title">Star Rating Distribution</div>
+      <div class="s-desc">The shape of customer satisfaction for Beats Studio Buds — and how it compares to every competitor. Hover bars for exact counts.</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="cc-hd">
+      <div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+      <div><div class="cc-label">Distribution Profile</div><div class="cc-title">Beats Studio Buds — Rating Breakdown (100 Reviews)</div></div>
+    </div>
+    <div class="cc-caption">Zero 1★ or 2★ reviews is a meaningful quality signal. Hover bars for count and % breakdown with context.</div>
+    <div class="cc-body-sm"><canvas id="cBeatsDist"></canvas></div>
+    <div class="cc-syn">
+      <div class="cc-syn-lbl">Synthesis &amp; Interpretation</div>
+      <div class="cc-syn-txt">Beats has a clean top-heavy distribution: <strong>46% five-star, 47% four-star, 7% three-star, zero one- or two-star</strong>. Compare this to Jabra Elite 4 (23% one-star) and HTC (24% one-star), which show "love it or hate it" polarization typical of manufacturing defects. Beats' distribution signals <strong>strong baseline quality control</strong>. Converting the 7% three-star reviewers — who flag specific, addressable frustrations — to 4★+ would push Beats above 4.5 and reposition it in the top tier.</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <div class="tbl-hd">
+      <div class="tbl-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div><div class="tbl-label">Full Competitive Set</div><div class="tbl-title">Rating Distribution Comparison</div></div>
+    </div>
+    <table><thead><tr><th>Product</th><th>Avg. Rating</th><th>5★</th><th>4★</th><th>3★</th><th>≤ 2★</th></tr></thead>
+    <tbody id="tDist"></tbody></table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-l"><div class="footer-dot"></div>Beats by Dre — Competitive Intelligence Report</div>
+  <div>Amazon U.S. Verified Reviews · 957 responses · 2021–2025 · Confidential</div>
+</div>
+
+</div><!-- /page -->
+
+<button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+/* ════════════════════════════════════
+   DATA
+════════════════════════════════════ */
+const PRODUCTS = [
+  'Beats Studio Buds','JBL Tune Headphones','JLab Go Pop','1More ComfoBuds',
+  'HTC Earbuds','Jabra Elite 4','Sony WF-C500','Skullcandy Earbuds',
+  'Sony Sport Earbuds','Anker Soundcore'
+];
+const AVG_RATINGS  = [4.39,4.56,4.58,3.55,3.18,3.50,3.55,4.43,4.19,4.67];
+const POS_SENT     = [80,75,88,86,60,48,82,71,84,52];
+const NEG_SENT     = [23,13,15,49,27,25,56,19,34,19];
+const HELPFUL_AVG  = [47.9,9.1,4.6,2.8,0.3,1.1,3.9,0.8,6.0,17.0];
+const HELPFUL_TOT  = [4789,909,459,279,27,110,391,77,595,970];
+const REVIEW_CNT   = [100,100,100,100,100,100,100,100,100,57];
+
+const BEATS_THEMES = {
+  'Sound Quality':74,'Comfort & Fit':50,'Noise Cancellation':45,
+  'Battery Life':41,'Connectivity':34,'Value for Money':31,'Build Quality':2
+};
+const THEME_AVG = {
+  'Sound Quality':65,'Comfort & Fit':38,'Noise Cancellation':32,
+  'Battery Life':37,'Connectivity':36,'Value for Money':28,'Build Quality':3
+};
+
+const CMP_THEMES = {
+  labels:['Sound Quality','Noise Cancellation','Battery Life','Comfort & Fit','Connectivity','Value for Money'],
+  beats:[74,45,41,50,34,31], jlab:[66,17,57,45,45,44],
+  anker:[45,39,32,29,31,31], sony:[71,52,42,50,35,26]
+};
+
+const DIST = {
+  'Beats Studio Buds':  {1:0,2:0,3:7,4:47,5:46},
+  'JBL Tune Headphones':{1:0,2:0,3:7,4:30,5:63},
+  'JLab Go Pop':        {1:0,2:0,3:2,4:38,5:60},
+  '1More ComfoBuds':    {1:7,2:14,3:23,4:29,5:27},
+  'HTC Earbuds':        {1:24,2:14,3:16,4:12,5:34},
+  'Jabra Elite 4':      {1:23,2:9,3:7,4:17,5:44},
+  'Sony WF-C500':       {1:4,2:17,3:24,4:30,5:25},
+  'Skullcandy Earbuds': {1:0,2:1,3:14,4:26,5:59},
+  'Sony Sport Earbuds': {1:1,2:6,3:14,4:31,5:48},
+  'Anker Soundcore':    {1:0,2:2,3:2,4:25,5:71}
+};
+
+/* ════════════════════════════════════
+   BRAND COLORS
+════════════════════════════════════ */
+const C = {
+  red:     '#E01F3D',
+  redHi:   '#FF2D4A',
+  redSoft: 'rgba(224,31,61,.55)',
+  white:   'rgba(255,255,255,.22)',
+  whiteHi: 'rgba(255,255,255,.36)',
+  muted:   'rgba(255,255,255,.45)',
+  green:   '#22C97A',
+  greenSoft:'rgba(34,201,122,.6)',
+  amber:   '#D4943A',
+  blue:    'rgba(88,160,220,.72)',
+  grid:    'rgba(255,255,255,.045)',
+};
+
+/* ════════════════════════════════════
+   CHART.JS GLOBAL DEFAULTS
+════════════════════════════════════ */
+Chart.defaults.color = C.muted;
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 11.5;
+
+/* ══════════════════════════════════════
+   CUSTOM RICH TOOLTIP FACTORY
+   Returns an external tooltip handler that
+   renders a styled custom HTML tooltip.
+══════════════════════════════════════ */
+function makeTooltip(containerId, renderFn) {
+  return function(context) {
+    const chart = context.chart;
+    let tip = document.getElementById('tip-' + containerId);
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'tip-' + containerId;
+      tip.style.cssText = `
+        position:absolute; pointer-events:none; z-index:999;
+        background:#1c1c1c; border:1px solid rgba(255,255,255,.13);
+        border-radius:11px; padding:13px 16px; min-width:180px;
+        box-shadow:0 10px 40px rgba(0,0,0,.75);
+        font-family:'Inter',sans-serif; font-size:12px;
+        color:rgba(255,255,255,.85); line-height:1.5;
+        transition:opacity .12s; white-space:nowrap;
+      `;
+      chart.canvas.parentNode.style.position = 'relative';
+      chart.canvas.parentNode.appendChild(tip);
+    }
+    const tooltip = context.tooltip;
+    if (tooltip.opacity === 0) { tip.style.opacity = '0'; return; }
+
+    const html = renderFn(tooltip, context);
+    if (!html) { tip.style.opacity = '0'; return; }
+    tip.innerHTML = html;
+    tip.style.opacity = '1';
+
+    const pos = chart.canvas.getBoundingClientRect();
+    const chartArea = chart.chartArea;
+    let x = tooltip.caretX;
+    let y = tooltip.caretY;
+
+    // keep within bounds
+    const tw = tip.offsetWidth || 200;
+    if (x + tw + 16 > chartArea.right) x = x - tw - 12; else x = x + 12;
+    tip.style.left = x + 'px';
+    tip.style.top  = Math.max(0, y - 20) + 'px';
+  };
+}
+
+/* shared tooltip label styling */
+function ttRow(color, label, value) {
+  return `<div style="display:flex;align-items:center;gap:8px;margin-top:5px">
+    <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0;display:inline-block"></span>
+    <span style="color:rgba(255,255,255,.5)">${label}</span>
+    <span style="margin-left:auto;font-weight:600;color:#fff">${value}</span>
+  </div>`;
+}
+function ttHead(txt) {
+  return `<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:2px">${txt}</div>`;
+}
+function ttDivider() { return `<div style="height:1px;background:rgba(255,255,255,.08);margin:8px 0"></div>`; }
+
+const sharedOpts = {
+  backgroundColor:'#1c1c1c', borderColor:'rgba(255,255,255,.1)',
+  borderWidth:1, titleColor:'#fff', bodyColor:C.muted,
+  padding:13, cornerRadius:10, displayColors:false,
+};
+
+/* ════════════════════════════════════
+   MINI CHARTS (S1)
+════════════════════════════════════ */
+// Product donut
+new Chart(document.getElementById('cProduct'), {
+  type:'doughnut',
+  data:{
+    labels: PRODUCTS.map(p=>p.length>17?p.slice(0,15)+'…':p),
+    datasets:[{
+      data: REVIEW_CNT,
+      backgroundColor: PRODUCTS.map(p=>p==='Beats Studio Buds'?C.red:'rgba(255,255,255,.08)'),
+      borderColor: PRODUCTS.map(p=>p==='Beats Studio Buds'?C.red:'rgba(255,255,255,.03)'),
+      borderWidth:1, hoverOffset:5
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, cutout:'68%',
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        ...sharedOpts,
+        callbacks:{ label: c => ` ${c.label}: ${c.raw} reviews` }
+      }
+    }
+  }
+});
+
+// Year bar
+new Chart(document.getElementById('cYear'), {
+  type:'bar',
+  data:{
+    labels:['2021','2022','2023','2024','2025'],
+    datasets:[{
+      data:[23,175,157,613,34],
+      backgroundColor:['rgba(255,255,255,.07)','rgba(255,255,255,.09)','rgba(255,255,255,.11)',C.red,'rgba(255,255,255,.09)'],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...sharedOpts}},
+    scales:{
+      x:{grid:{display:false},border:{display:false}},
+      y:{grid:{color:C.grid},border:{display:false},ticks:{maxTicksLimit:4}}
+    }
+  }
+});
+
+// Overall rating horizontal
+new Chart(document.getElementById('cOverall'), {
+  type:'bar',
+  data:{
+    labels:['1★','2★','3★','4★','5★'],
+    datasets:[{
+      data:[61,62,117,278,447],
+      backgroundColor:[C.red,'rgba(224,31,61,.4)','rgba(255,255,255,.1)','rgba(34,201,122,.45)',C.green],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    plugins:{legend:{display:false}, tooltip:{...sharedOpts}},
+    scales:{
+      x:{grid:{color:C.grid},border:{display:false},ticks:{maxTicksLimit:4}},
+      y:{grid:{display:false},border:{display:false}}
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S2: AVERAGE RATINGS  (horizontal, sorted, RICH tooltip)
+════════════════════════════════════ */
+const rSorted = PRODUCTS.map((p,i)=>({
+  name:p, avg:AVG_RATINGS[i], cnt:REVIEW_CNT[i],
+  dist:DIST[p], pos:POS_SENT[i], neg:NEG_SENT[i]
+})).sort((a,b)=>b.avg-a.avg);
+
+new Chart(document.getElementById('cRatings'), {
+  type:'bar',
+  data:{
+    labels: rSorted.map(p=>p.name),
+    datasets:[{
+      label:'Avg. Rating',
+      data: rSorted.map(p=>p.avg),
+      backgroundColor: rSorted.map(p=>p.name==='Beats Studio Buds'?C.red:C.white),
+      hoverBackgroundColor: rSorted.map(p=>p.name==='Beats Studio Buds'?C.redHi:C.whiteHi),
+      borderRadius:5, borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('ratings', (tt) => {
+          const i = tt.dataPoints[0].dataIndex;
+          const d = rSorted[i];
+          const isB = d.name === 'Beats Studio Buds';
+          const nameColor = isB ? C.red : '#fff';
+          const rank = i + 1;
+          const fivePct = Math.round(d.dist[5] / d.cnt * 100);
+          const fourPct = Math.round(d.dist[4] / d.cnt * 100);
+          const threePct= Math.round(d.dist[3] / d.cnt * 100);
+          const lowPct  = Math.round((d.dist[1]+d.dist[2]) / d.cnt * 100);
+          return `
+            ${ttHead('Product Detail')}
+            <div style="font-size:13px;font-weight:600;color:${nameColor};margin-bottom:1px">${d.name}</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4)">Rank #${rank} of 10 · ${d.cnt} reviews</div>
+            ${ttDivider()}
+            ${ttRow('#FFD700','Avg. Rating', d.avg + ' ★')}
+            ${ttRow(C.green, '5★ Reviews', fivePct + '%')}
+            ${ttRow('rgba(34,201,122,.55)', '4★ Reviews', fourPct + '%')}
+            ${ttRow('rgba(255,255,255,.3)', '3★ Reviews', threePct + '%')}
+            ${ttRow(C.red, '≤2★ Reviews', lowPct + '%')}
+            ${ttDivider()}
+            ${ttRow(C.green,'Positive Sentiment', d.pos + '%')}
+            ${ttRow(C.red,  'Negative Sentiment', d.neg + '%')}
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{
+        grid:{color:C.grid}, border:{display:false},
+        min:2.5, max:5, ticks:{callback:v=>v+'★', color:C.muted}
+      },
+      y:{
+        grid:{display:false}, border:{display:false},
+        ticks:{
+          color: (ctx) => rSorted[ctx.index]?.name === 'Beats Studio Buds' ? '#fff' : C.muted,
+          font: (ctx) => ({ size:11.5, weight: rSorted[ctx.index]?.name==='Beats Studio Buds'?'600':'300' })
+        }
+      }
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S3: SENTIMENT  (grouped, RICH tooltip)
+════════════════════════════════════ */
+const sSorted = PRODUCTS.map((p,i)=>({
+  name:p, pos:POS_SENT[i], neg:NEG_SENT[i],
+  ratio:(POS_SENT[i]/(NEG_SENT[i]||1)).toFixed(1)
+})).sort((a,b)=>b.pos-a.pos);
+
+new Chart(document.getElementById('cSentiment'), {
+  type:'bar',
+  data:{
+    labels: sSorted.map(p=>p.name),
+    datasets:[
+      {
+        label:'Positive (%)',
+        data: sSorted.map(p=>p.pos),
+        backgroundColor: sSorted.map(p=>p.name==='Beats Studio Buds'?C.green:'rgba(34,201,122,.30)'),
+        hoverBackgroundColor: sSorted.map(p=>p.name==='Beats Studio Buds'?'#30e88a':'rgba(34,201,122,.50)'),
+        borderRadius:3, borderSkipped:false
+      },
+      {
+        label:'Negative (%)',
+        data: sSorted.map(p=>p.neg),
+        backgroundColor: sSorted.map(p=>p.name==='Beats Studio Buds'?C.red:'rgba(224,31,61,.28)'),
+        hoverBackgroundColor: sSorted.map(p=>p.name==='Beats Studio Buds'?C.redHi:'rgba(224,31,61,.48)'),
+        borderRadius:3, borderSkipped:false
+      }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:true, position:'top', labels:{boxWidth:9,padding:18,color:C.muted}},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('sentiment', (tt) => {
+          const i  = tt.dataPoints[0].dataIndex;
+          const d  = sSorted[i];
+          const isB= d.name === 'Beats Studio Buds';
+          const nameColor = isB ? C.red : '#fff';
+          const net = d.pos - d.neg;
+          const netColor = net > 50 ? C.green : net > 30 ? C.amber : C.red;
+          return `
+            ${ttHead('Sentiment Detail')}
+            <div style="font-size:13px;font-weight:600;color:${nameColor}">${d.name}</div>
+            ${ttDivider()}
+            ${ttRow(C.green,'Positive',  d.pos + '%')}
+            ${ttRow(C.red,  'Negative',  d.neg + '%')}
+            ${ttRow(netColor,'Net Score', (net > 0 ? '+' : '') + net + '%')}
+            ${ttDivider()}
+            <div style="display:flex;justify-content:space-between;font-size:11px">
+              <span style="color:rgba(255,255,255,.4)">Pos : Neg Ratio</span>
+              <span style="font-weight:700;color:#fff">${d.ratio} : 1</span>
+            </div>
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{grid:{display:false}, border:{display:false}, ticks:{maxRotation:32,font:{size:11}}},
+      y:{grid:{color:C.grid}, border:{display:false}, ticks:{callback:v=>v+'%'}}
+    }
+  }
+});
+
+// Sentiment Table
+const sentRows = [...sSorted].sort((a,b)=>b.ratio-a.ratio);
+const tSentEl = document.getElementById('tSent');
+sentRows.forEach((r,i)=>{
+  const isB = r.name === 'Beats Studio Buds';
+  const tr = document.createElement('tr');
+  if(isB) tr.className='br';
+  tr.innerHTML=`
+    <td>${r.name}${isB?`<span class="badge r" style="margin-left:8px">Focus</span>`:''}</td>
+    <td><div class="bar-row">
+      <div class="bt"><div class="bf ${isB?'r':'g'}" style="width:${r.pos}%"></div></div>
+      <span class="bv">${r.pos}%</span>
+    </div></td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:12px">${r.ratio} : 1</td>
+    <td><span class="badge ${i<3?'g':i<7?'a':'r'}">#${i+1}</span></td>
+  `;
+  tSentEl.appendChild(tr);
+});
+
+/* ════════════════════════════════════
+   S4a: BEATS THEMES  (horizontal, RICH tooltip)
+════════════════════════════════════ */
+const themeEntries = Object.entries(BEATS_THEMES).sort((a,b)=>b[1]-a[1]);
+
+new Chart(document.getElementById('cThemes'), {
+  type:'bar',
+  data:{
+    labels: themeEntries.map(e=>e[0]),
+    datasets:[{
+      label:'% of Reviews',
+      data: themeEntries.map(e=>e[1]),
+      backgroundColor: themeEntries.map(e=>
+        e[0]==='Sound Quality'?C.red:
+        e[0]==='Noise Cancellation'?C.redSoft:C.white
+      ),
+      hoverBackgroundColor: themeEntries.map(e=>
+        e[0]==='Sound Quality'?C.redHi:
+        e[0]==='Noise Cancellation'?'rgba(224,31,61,.75)':C.whiteHi
+      ),
+      borderRadius:4, borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('themes', (tt) => {
+          const i = tt.dataPoints[0].dataIndex;
+          const [feat,pct] = themeEntries[i];
+          const avg = THEME_AVG[feat] || 0;
+          const delta = pct - avg;
+          const deltaColor = delta > 0 ? C.green : C.red;
+          const deltaStr = (delta > 0 ? '+' : '') + delta + '%';
+          return `
+            ${ttHead('Feature Theme')}
+            <div style="font-size:13px;font-weight:600;color:#fff">${feat}</div>
+            ${ttDivider()}
+            ${ttRow(C.red,  'Beats Mentions', pct + '%')}
+            ${ttRow(C.muted,'Category Avg.',  avg + '%')}
+            ${ttRow(deltaColor,'vs. Average',  deltaStr)}
+            ${ttDivider()}
+            <div style="font-size:11px;color:rgba(255,255,255,.4)">${pct} of 100 Beats reviews mention this feature</div>
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{grid:{color:C.grid},border:{display:false},min:0,max:100,ticks:{callback:v=>v+'%'}},
+      y:{grid:{display:false},border:{display:false},ticks:{color:'#fff'}}
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S4b: COMPARE THEMES  (grouped, RICH tooltip)
+════════════════════════════════════ */
+new Chart(document.getElementById('cCompare'), {
+  type:'bar',
+  data:{
+    labels: CMP_THEMES.labels,
+    datasets:[
+      {label:'Beats Studio Buds', data:CMP_THEMES.beats, backgroundColor:C.red,       hoverBackgroundColor:C.redHi,    borderRadius:3,borderSkipped:false},
+      {label:'JLab Go Pop',       data:CMP_THEMES.jlab,  backgroundColor:C.blue,       hoverBackgroundColor:'rgba(88,160,220,.92)',  borderRadius:3,borderSkipped:false},
+      {label:'Anker Soundcore',   data:CMP_THEMES.anker, backgroundColor:C.white,      hoverBackgroundColor:C.whiteHi, borderRadius:3,borderSkipped:false},
+      {label:'Sony Sport',        data:CMP_THEMES.sony,  backgroundColor:C.greenSoft,  hoverBackgroundColor:C.green,   borderRadius:3,borderSkipped:false}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:true,position:'top',labels:{boxWidth:9,padding:18,color:C.muted}},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('compare', (tt) => {
+          const theme = tt.title[0] || '';
+          let rows = '';
+          const brandColors = [C.red, C.blue, C.white, C.greenSoft];
+          tt.dataPoints.forEach((dp,i) => {
+            rows += ttRow(brandColors[dp.datasetIndex], dp.dataset.label, dp.raw + '%');
+          });
+          // find leader
+          const vals = tt.dataPoints.map(dp=>({brand:dp.dataset.label,val:dp.raw}));
+          const leader = vals.reduce((a,b)=>a.val>b.val?a:b);
+          return `
+            ${ttHead('Theme Comparison')}
+            <div style="font-size:13px;font-weight:600;color:#fff">${theme}</div>
+            ${ttDivider()}
+            ${rows}
+            ${ttDivider()}
+            <div style="font-size:11px;color:rgba(255,255,255,.4)">Leader: <span style="color:#fff;font-weight:600">${leader.brand}</span> at ${leader.val}%</div>
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{grid:{display:false},border:{display:false}},
+      y:{grid:{color:C.grid},border:{display:false},ticks:{callback:v=>v+'%'}}
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S5: HELPFUL VOTES  (horizontal, RICH tooltip)
+════════════════════════════════════ */
+const hSorted = PRODUCTS.map((p,i)=>({
+  name:p, avg:HELPFUL_AVG[i], tot:HELPFUL_TOT[i], cnt:REVIEW_CNT[i]
+})).sort((a,b)=>b.avg-a.avg);
+const avgOfAvgs = HELPFUL_AVG.reduce((s,v)=>s+v,0)/HELPFUL_AVG.length;
+
+new Chart(document.getElementById('cHelpful'), {
+  type:'bar',
+  data:{
+    labels: hSorted.map(p=>p.name),
+    datasets:[{
+      label:'Avg. Helpful Votes',
+      data: hSorted.map(p=>p.avg),
+      backgroundColor: hSorted.map(p=>p.name==='Beats Studio Buds'?C.red:C.white),
+      hoverBackgroundColor: hSorted.map(p=>p.name==='Beats Studio Buds'?C.redHi:C.whiteHi),
+      borderRadius:5, borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('helpful', (tt) => {
+          const i = tt.dataPoints[0].dataIndex;
+          const d = hSorted[i];
+          const isB = d.name==='Beats Studio Buds';
+          const nameColor = isB?C.red:'#fff';
+          const mult = (d.avg/avgOfAvgs).toFixed(1);
+          const multColor = mult>=3?C.green:mult>=1?C.muted:C.red;
+          return `
+            ${ttHead('Engagement Detail')}
+            <div style="font-size:13px;font-weight:600;color:${nameColor}">${d.name}</div>
+            ${ttDivider()}
+            ${ttRow(isB?C.red:C.muted,'Avg. Helpful / Review', d.avg.toFixed(1))}
+            ${ttRow(C.amber,'Total Helpful Votes', d.tot.toLocaleString())}
+            ${ttRow(C.muted,'# Reviews', d.cnt)}
+            ${ttDivider()}
+            ${ttRow(multColor,'vs. Category Avg.', mult + '×')}
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{grid:{color:C.grid},border:{display:false}},
+      y:{
+        grid:{display:false},border:{display:false},
+        ticks:{
+          color: ctx=>hSorted[ctx.index]?.name==='Beats Studio Buds'?'#fff':C.muted,
+          font: ctx=>({size:11.5,weight:hSorted[ctx.index]?.name==='Beats Studio Buds'?'600':'300'})
+        }
+      }
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S6a: BEATS DISTRIBUTION  (column, RICH tooltip)
+════════════════════════════════════ */
+const bd = DIST['Beats Studio Buds'];
+const bdData = [bd[1],bd[2],bd[3],bd[4],bd[5]];
+
+new Chart(document.getElementById('cBeatsDist'), {
+  type:'bar',
+  data:{
+    labels:['1★ — Critical','2★ — Poor','3★ — Average','4★ — Good','5★ — Excellent'],
+    datasets:[{
+      label:'Reviews',
+      data: bdData,
+      backgroundColor:['rgba(224,31,61,.28)','rgba(224,31,61,.18)','rgba(255,255,255,.1)','rgba(34,201,122,.45)',C.green],
+      hoverBackgroundColor:[C.red,C.redSoft,'rgba(255,255,255,.22)','rgba(34,201,122,.7)','#30e88a'],
+      borderRadius:5, borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    animation:{ duration:900, easing:'easeOutQuart' },
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        enabled:false,
+        external: makeTooltip('beatsdist', (tt) => {
+          const i = tt.dataPoints[0].dataIndex;
+          const count = bdData[i];
+          const pct = count; // out of 100
+          const labels = ['Critical','Poor','Average','Good','Excellent'];
+          const stars = i+1;
+          const colors = [C.red,C.redSoft,'rgba(255,255,255,.3)','rgba(34,201,122,.7)',C.green];
+          const context = [
+            'Reviews citing serious defects or unmet expectations.',
+            'Reviews expressing disappointment with core features.',
+            'Reviews noting specific fixable frustrations (ANC, connectivity).',
+            'Satisfied reviews — exceeded basic expectations.',
+            'Highly enthusiastic reviews — strong purchase advocacy.'
+          ];
+          return `
+            ${ttHead('Rating Tier')}
+            <div style="font-size:13px;font-weight:600;color:${colors[i]}">${stars}★ — ${labels[i]}</div>
+            ${ttDivider()}
+            ${ttRow(colors[i],'Review Count', count)}
+            ${ttRow(colors[i],'Share of Total', pct + '%')}
+            ${ttDivider()}
+            <div style="font-size:11px;color:rgba(255,255,255,.4);max-width:200px;white-space:normal;line-height:1.5">${context[i]}</div>
+          `;
+        })
+      }
+    },
+    scales:{
+      x:{grid:{display:false},border:{display:false}},
+      y:{grid:{color:C.grid},border:{display:false},min:0,max:60,ticks:{stepSize:10}}
+    }
+  }
+});
+
+/* ════════════════════════════════════
+   S6b: DISTRIBUTION TABLE
+════════════════════════════════════ */
+const distRows = Object.entries(DIST).map(([name,d])=>{
+  const total=d[1]+d[2]+d[3]+d[4]+d[5];
+  const avg=((1*d[1]+2*d[2]+3*d[3]+4*d[4]+5*d[5])/total).toFixed(2);
+  return{
+    name, avg:parseFloat(avg),
+    five:Math.round(d[5]/total*100), four:Math.round(d[4]/total*100),
+    three:Math.round(d[3]/total*100), low:Math.round((d[1]+d[2])/total*100)
+  };
+}).sort((a,b)=>b.avg-a.avg);
+
+const tDistEl = document.getElementById('tDist');
+distRows.forEach(r=>{
+  const isB = r.name==='Beats Studio Buds';
+  const tr = document.createElement('tr');
+  if(isB) tr.className='br';
+  tr.innerHTML=`
+    <td>${r.name}${isB?`<span class="badge r" style="margin-left:8px">Focus</span>`:''}</td>
+    <td style="font-family:'JetBrains Mono',monospace">${r.avg}★</td>
+    <td style="color:#22C97A;font-weight:500">${r.five}%</td>
+    <td style="color:rgba(34,201,122,.65)">${r.four}%</td>
+    <td style="color:${r.three>15?'#D4943A':'rgba(255,255,255,.4)'}">${r.three}%</td>
+    <td style="color:${r.low>10?'#E01F3D':'rgba(255,255,255,.4)'}">${r.low}%</td>
+  `;
+  tDistEl.appendChild(tr);
+});
+
+/* ════════════════════════════════════
+   SCROLL INTERSECTION + TAB HIGHLIGHT
+════════════════════════════════════ */
+const SECTION_IDS = ['s0','s1','s2','s3','s4','s5','s6'];
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const idx = SECTION_IDS.indexOf(e.target.id);
+      if(idx>=0){
+        document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===idx));
+      }
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.block').forEach(el=>obs.observe(el));
+
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* Animate bar fills in tables on scroll */
+const barObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bf').forEach(el=>{
+        const w=el.style.width; el.style.width='0';
+        setTimeout(()=>{el.style.width=w;},80);
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.tbl-wrap').forEach(el=>barObs.observe(el));
+</script>
+</body>
+</html>
